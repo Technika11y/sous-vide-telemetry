@@ -27,8 +27,14 @@ def build_chain(readings):
 
 def verify_chain(chain):
     """Return {ok, broken_at, reason}. Detects any alteration/insertion/removal/reorder."""
+    if not isinstance(chain, list):
+        return {"ok": False, "broken_at": None, "reason": "not a ledger (expected a list of entries)"}
+    if not chain:
+        return {"ok": False, "broken_at": None, "reason": "empty ledger — nothing to verify"}
     prev = GENESIS
     for i, entry in enumerate(chain):
+        if not isinstance(entry, dict):
+            return {"ok": False, "broken_at": i, "reason": "entry is not an object"}
         if entry.get("prev") != prev:
             return {"ok": False, "broken_at": i,
                     "reason": "prev-hash mismatch (entry inserted, removed, or reordered)"}

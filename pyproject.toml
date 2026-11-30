@@ -1,6 +1,6 @@
 [project]
 name = "technika11y-sous-vide-telemetry"
-version = "0.1.0a0"
+version = "0.2.0a0"
 description = "Tamper-evident (hash-chained) temperature ledger + HACCP cook-safety check — proof-of-compliance for sous-vide / thermal cooking."
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
